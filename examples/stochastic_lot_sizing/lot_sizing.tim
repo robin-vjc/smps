@@ -1,0 +1,8 @@
+TIME          LOTSIZE
+PERIODS       IMPLICIT
+    X1        BAL1      P1
+    X2        BAL2      P2
+    X3        BAL3      P3
+    X4        BAL4      P4
+    X5        BAL5      P5
+ENDATA

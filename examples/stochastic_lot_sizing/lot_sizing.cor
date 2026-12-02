@@ -1,0 +1,61 @@
+NAME          LOTSIZE
+ROWS
+ N  COST
+ E  BAL1
+ L  CAP1
+ L  MIN1
+ E  BAL2
+ L  CAP2
+ L  MIN2
+ E  BAL3
+ L  CAP3
+ L  MIN3
+ E  BAL4
+ L  CAP4
+ L  MIN4
+ E  BAL5
+ L  CAP5
+ L  MIN5
+COLUMNS
+    MARK0000  'MARKER'  'INTORG'
+    X1        COST      4         BAL1      1
+    X1        CAP1      1         MIN1     -1
+    I1        COST      0.5       BAL1     -1
+    I1        BAL2      1
+    Y1        COST      100       CAP1     -80
+    Y1        MIN1      1
+    X2        COST      4.2       BAL2      1
+    X2        CAP2      1         MIN2     -1
+    I2        COST      0.6       BAL2     -1
+    I2        BAL3      1
+    Y2        COST      90        CAP2     -65
+    Y2        MIN2      1
+    X3        COST      3.8       BAL3      1
+    X3        CAP3      1         MIN3     -1
+    I3        COST      0.4       BAL3     -1
+    I3        BAL4      1
+    Y3        COST      110       CAP3     -55
+    Y3        MIN3      1
+    X4        COST      4.1       BAL4      1
+    X4        CAP4      1         MIN4     -1
+    I4        COST      0.7       BAL4     -1
+    I4        BAL5      1
+    Y4        COST      80        CAP4     -30
+    Y4        MIN4      1
+    X5        COST      3.9       BAL5      1
+    X5        CAP5      1         MIN5     -1
+    I5        COST      0.5       BAL5     -1
+    Y5        COST      95        CAP5     -20
+    Y5        MIN5      1
+    MARK0001  'MARKER'  'INTEND'
+RHS
+    RHS       BAL1      20        BAL2      15
+    RHS       BAL3      25        BAL4      10
+    RHS       BAL5      20
+BOUNDS
+ BV BND       Y1
+ BV BND       Y2
+ BV BND       Y3
+ BV BND       Y4
+ BV BND       Y5
+ENDATA

@@ -4257,7 +4257,9 @@ Read_Line: &
 !
 !     Store the column type and, if SOS type 3, the implied matrix coefficient
 !
-            IF (INTTYP .GE. 0 .OR. SOSTYP(NOFSOS) .GT. 0) THEN
+            JSOST = 0
+            IF (NOFSOS .GT. 0) JSOST = SOSTYP(NOFSOS)
+            IF (INTTYP .GE. 0 .OR. JSOST .GT. 0) THEN
                VARTYP(JVTYP) = INTTYP
             ELSE
                VARTYP(JVTYP) = 1
@@ -5235,7 +5237,9 @@ Read_Line: &
 !
 !     Store the column type and, if SOS type 3, the implied matrix coefficient
 !
-            IF (INTTYP .GE. 0 .OR. SOSTYP(NOFSOS) .GT. 0) THEN
+            JSOST = 0
+            IF (NOFSOS .GT. 0) JSOST = SOSTYP(NOFSOS)
+            IF (INTTYP .GE. 0 .OR. JSOST .GT. 0) THEN
                T_VAR(NCOLS,IPNEXT)%ROWTYP = INTTYP
             ELSE
                T_VAR(NCOLS,IPNEXT)%ROWTYP = 1
@@ -5719,6 +5723,7 @@ Read_Line: &
             ENDIF
          END DO
          NPER = INODE
+         NPSEEN = NPER
 !
          IENDAT = 3
          GOTO 999
@@ -6015,9 +6020,11 @@ Read_Line: &
             XUB(IC) =  PLINF
          ELSEIF (Q2 .EQ. QU .AND. Q3 .EQ. QI) THEN
             XUB(IC) =  DINT(ATEMP(1))
+            VARTYP(NODEINFO(IP)%VARPTR+I0) = 1
          ELSEIF (Q2 .EQ. QB .AND. Q3 .EQ. QV) THEN
             XLB(IC) =  0.D0
             XUB(IC) =  1.D0
+            VARTYP(NODEINFO(IP)%VARPTR+I0) = 1
          ELSE
             WRITE (IOLOG, 1400) NREC,QLINE
             WRITE (IOLOG, 1700)
@@ -10656,8 +10663,9 @@ Read_Line: &
 !
 !     Store the column type and, if SOS type 3, the implied matrix coefficient
 !
-                        IF (INTTYP .GE. 0 .OR.      &
-     &                             SOSTYP(NOFSOS) .GT. 0) THEN
+                        JSOST = 0
+                        IF (NOFSOS .GT. 0) JSOST = SOSTYP(NOFSOS)
+                        IF (INTTYP .GE. 0 .OR. JSOST .GT. 0) THEN
                            VARTYP(JVPTR) = INTTYP
                         ELSE
                            VARTYP(JVPTR) = 1
@@ -12567,6 +12575,11 @@ Read_Line: &
 !     This is not scenario 1; find the scenario it branches from
 !
   140       CONTINUE
+!              Accept root siblings as well as branches from named scenarios.
+               IF (DNAME(2) .EQ. 'ROOT' .OR. DNAME(2) .EQ. "'ROOT'") THEN
+                  I = 1
+                  GOTO 200
+               ENDIF
                DO I=1,LASTLF
                   LEN = KSCNAM(I+1) - KSCNAM(I)
                   KSC = KSCNAM(I)

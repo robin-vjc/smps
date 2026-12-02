@@ -1,0 +1,13 @@
+STOCH         LOTSIZE
+SCENARIOS     DISCRETE
+ SC hh        'ROOT'    0.25      P1
+ SC hl        hh        0.25      P3
+    RHS       BAL3      20
+    Y3        CAP3     -50
+ SC lh        hh        0.25      P2
+    RHS       BAL2      10
+    Y2        CAP2     -60
+ SC ll        lh        0.25      P3
+    RHS       BAL3      20
+    Y3        CAP3     -50
+ENDATA

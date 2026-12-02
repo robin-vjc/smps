@@ -1,0 +1,4 @@
+include _build.py
+include docs/SMPSREAD.F90
+include docs/FILEWRAPPER.F
+include smps/fortran_adapter.f90

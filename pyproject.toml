@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smps"
+version = "1.0"
+description = "SMPS files parsing utilities."
+readme = "README.md"
+authors = [{name = "Roberto Rossi", email = "robros@gmail.com"}]
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+namespaces = false
+
+[tool.setuptools.package-data]
+smps = ["fortran_adapter.f90"]
+
+[tool.setuptools.cmdclass]
+build_py = "_build.BuildPy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["benchmark: tests using explicitly downloaded public SMPS archives"]
